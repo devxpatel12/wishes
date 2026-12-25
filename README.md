@@ -26,11 +26,10 @@ Not on the page, but still in the code if you want them back: `LoveReasons`, `Me
 `FutureDreams` (import and place them in `src/components/experience.tsx`, and add them to the chapter
 list in `shared/progress-nav.tsx`).
 
-## Themes and keepsakes
+## Keepsakes
 
-She can switch between the Rose Garden (default) and midnight themes with the button at the top right.
-Redeemed coupons, her wish and the theme are saved **only in her browser**. You won't see them unless
-she sends them with the share buttons.
+Redeemed coupons and her wish are saved **only in her browser**. You won't see them unless she sends
+them to you with the WhatsApp buttons.
 
 ## Before you share it
 

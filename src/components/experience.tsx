@@ -4,7 +4,6 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Coupons } from "./coupons/coupons";
 import { StarHeart } from "./stars/star-heart";
-import { ThemeToggle } from "./shared/theme-toggle";
 import { BirthdayHero } from "./birthday-hero/birthday-hero";
 import { FinalSurprise } from "./final-surprise/final-surprise";
 import { Intro } from "./intro/intro";
@@ -29,7 +28,6 @@ export function Experience({ availableAssets }: { availableAssets: string[] }) {
     <MotionConfig reducedMotion="user">
       <AssetsProvider assets={availableAssets}>
         <AudioProvider>
-          <ThemeToggle />
           <AnimatePresence mode="wait" initial={false}>
             {!entered ? (
               <Intro key="intro" onEnter={() => setEntered(true)} />

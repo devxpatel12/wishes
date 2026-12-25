@@ -1,22 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* "Rose Garden" is the default theme; "midnight" is defined below. */
 @theme {
-  --color-midnight: #fff4f2; /* page background */
-  --color-cream: #4a1f33;    /* main text */
-  --color-blush: #a8325f;    /* accent */
-  --color-rose: #d9718f;
-  --color-plum: #f8cdd9;     /* raised surfaces */
-  --color-spark: #e98aa8;    /* stars / petals */
+  --color-midnight: #160f25; /* page background */
+  --color-cream: #f9e8ef;    /* main text */
+  --color-blush: #e7a1c4;    /* accent */
+  --color-rose: #a75c83;
+  --color-plum: #4b284f;     /* raised surfaces */
+  --color-spark: #f9e8ef;    /* stars */
   --color-ink: #2a1830;      /* text on paper */
 
   /* used by shadcn/ui primitives */
-  --color-background: #fff4f2;
-  --color-foreground: #4a1f33;
-  --color-popover: #fff4f2;
-  --color-popover-foreground: #4a1f33;
-  --color-ring: #a8325f;
+  --color-background: #160f25;
+  --color-foreground: #f9e8ef;
+  --color-popover: #241737;
+  --color-popover-foreground: #f9e8ef;
+  --color-ring: #e7a1c4;
 }
 
 @theme inline {
@@ -44,26 +43,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
-  --mote-size: 13px;
-  --mote-radius: 80% 0 80% 0;
-}
-
-html[data-theme="midnight"] {
   color-scheme: dark;
-  --color-midnight: #160f25;
-  --color-cream: #f9e8ef;
-  --color-blush: #e7a1c4;
-  --color-rose: #a75c83;
-  --color-plum: #4b284f;
-  --color-spark: #f9e8ef;
-  --color-background: #160f25;
-  --color-foreground: #f9e8ef;
-  --color-popover: #241737;
-  --color-popover-foreground: #f9e8ef;
-  --color-ring: #e7a1c4;
-  --mote-size: 6px;
-  --mote-radius: 50%;
 }
 
 body {
