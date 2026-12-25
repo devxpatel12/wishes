@@ -6,7 +6,7 @@ import { birthday } from "@/config/birthday";
 import { isDev } from "../shared/assets";
 import { useAudio } from "./audio-context";
 
-export function MusicPlayer() {
+export function MusicPlayer({ atTop = false }: { atTop?: boolean }) {
   const { available, playing, toggle } = useAudio();
   const [hint, setHint] = useState(false);
 
@@ -14,7 +14,7 @@ export function MusicPlayer() {
   if (!available && !isDev) return null;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2">
+    <div className={`fixed right-4 z-40 flex items-end gap-2 ${atTop ? "top-3 flex-col-reverse" : "bottom-4 flex-col"}`}>
       {hint && (
         <p role="status" className="max-w-60 rounded-xl bg-plum px-4 py-3 text-xs leading-relaxed shadow-xl">
           Add your song at <code>public{birthday.audio.music}</code>

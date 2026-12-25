@@ -20,7 +20,7 @@ audio controls are hidden in production (in development they tell you which file
 
 ## Sections
 
-Welcome, Our Story (scratch cards), Things I Noticed, Love Coupons, My Letter, Surprise.
+Unlock game, Welcome, Our Story (scratch cards), Things I Noticed, Love Coupons, My Letter, Surprise.
 
 Not on the page, but still in the code if you want them back: `LoveReasons`, `Memories`, `OpenWhen` and
 `FutureDreams` (import and place them in `src/components/experience.tsx`, and add them to the chapter
@@ -28,8 +28,8 @@ list in `shared/progress-nav.tsx`).
 
 ## Keepsakes
 
-Redeemed coupons and her wish are saved **only in her browser**. You won't see them unless she sends
-them to you with the WhatsApp buttons.
+Redeemed coupons are saved **only in her browser**. Her wish itself isn't saved; the page only remembers that she sent one. You
+won't see any of them unless she sends them to you with the WhatsApp buttons.
 
 ## Before you share it
 

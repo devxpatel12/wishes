@@ -7,10 +7,9 @@ import { birthday } from "@/config/birthday";
 import { ease, Reveal } from "../shared/reveal";
 import { Starfield } from "../shared/starfield";
 import { Cake } from "./cake";
-import { ReplyBox } from "./reply-box";
+import { MessageBox } from "../shared/message-box";
 import { Confetti } from "./confetti";
 import { VoiceNote } from "./voice-note";
-import { WishBox } from "./wish-box";
 
 function GiftBox({ onOpen }: { onOpen: () => void }) {
   return (
@@ -50,8 +49,8 @@ export function FinalSurprise() {
   return (
     <section
       id="surprise"
-      aria-label="The final surprise"
       tabIndex={-1}
+      aria-label="The final surprise"
       className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-28 text-center outline-none"
       style={{ background: "radial-gradient(90% 60% at 50% 100%, var(--color-plum), transparent 70%), var(--color-midnight)" }}
     >
@@ -104,7 +103,9 @@ export function FinalSurprise() {
               </div>
             ) : (
               <>
-                <WishBox />
+                <div className="mt-8">
+                  <MessageBox label="What did you wish for?" send="Share it with me" />
+                </div>
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -116,7 +117,6 @@ export function FinalSurprise() {
             <div className="mt-10">
               <VoiceNote />
             </div>
-            <ReplyBox />
             <button
               type="button"
               onClick={() => setEnded(true)}

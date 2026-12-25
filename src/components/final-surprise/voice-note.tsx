@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { birthday } from "@/config/birthday";
 import { useAudio } from "../music-player/audio-context";
-import { isDev, useHasAsset } from "../shared/assets";
+import { useHasAsset } from "../shared/assets";
 
 export function VoiceNote() {
   const src = birthday.audio.voiceNote;
@@ -17,14 +17,8 @@ export function VoiceNote() {
   // Give the music its volume back if this unmounts mid-playback.
   useEffect(() => () => duck(false), [duck]);
 
-  if (!src) return null;
-  if (!exists) {
-    return isDev ? (
-      <p className="text-xs text-cream/60">
-        Optional voice note: add <code>public{src}</code>
-      </p>
-    ) : null;
-  }
+  // No recording added: show nothing.
+  if (!exists) return null;
 
   function set(on: boolean) {
     setPlaying(on);

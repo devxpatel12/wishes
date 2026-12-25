@@ -58,8 +58,19 @@ export const birthday = {
   ],
   starsComplete: "Small moments, and every one of them has felt special to me.",
 
-  /* ── Quick replies she can send back at the very end ─── */
-  replies: ["That made me smile", "Sending you a virtual hug", "Video call tonight?", "I'd like to meet you too"],
+  /* ── The unlock game, played before she gets in ──────── */
+  quiz: {
+    eyebrow: "Unlock your universe",
+    questions: [
+      { ask: "Did you smile when you saw this was made for you?", yes: "Yes, I did", no: "Not really" },
+      { ask: "I love you, Pooja. Do you love me too?", yes: "I love you too", no: "Not yet" },
+    ],
+    /** The "no" button changes to these as it escapes */
+    noLabels: ["Are you sure?", "Think again", "Pretty please?", "Wrong one!", "Can't catch me"],
+    teases: ["Oops, it ran away.", "Nice try!", "That button is shy.", "Not that one…", "The other one looks lovely.", "Still trying? Cute."],
+    success: "Unlocked! You just made my day.",
+    enter: "Step into my world",
+  },
 
   /* ── Love coupons: only promise what you'll really do ─── */
   coupons: [
@@ -213,7 +224,7 @@ export const birthday = {
     paragraphs: [
       "Happy birthday. We met online only last month, and at first we didn't say very much. I'm really glad we kept talking.",
       "Lately I've felt a genuine connection with you. The late-night video calls, the chats when we're both free, the lunches with you on my screen: these small moments feel sincere and special to me.",
-      "If I'm honest, I'm starting to fall for you. We're still getting to know each other, so there's no rush and nothing you need to say back.",
+      "If I'm honest, I'm starting to fall for you. We're still getting to know each other, so there's no rush.",
       "I'm looking forward to the day we meet in person for the first time, whenever it feels right for both of us.",
       "Today I just hope you feel celebrated, because you're worth celebrating.",
     ],
