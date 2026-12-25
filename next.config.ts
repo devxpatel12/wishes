@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The default bottom-left badge would cover the mobile chapter button.
+  devIndicators: { position: "top-right" },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

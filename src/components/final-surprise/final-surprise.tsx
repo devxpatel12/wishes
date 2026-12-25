@@ -1,0 +1,137 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { birthday } from "@/config/birthday";
+import { ease, Reveal } from "../shared/reveal";
+import { Starfield } from "../shared/starfield";
+import { Cake } from "./cake";
+import { Confetti } from "./confetti";
+import { VoiceNote } from "./voice-note";
+
+function GiftBox({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button type="button" onClick={onOpen} aria-label="Open your gift" className="group relative mx-auto block h-52 w-48 rounded-lg">
+      <span aria-hidden className="absolute inset-0 rounded-full bg-blush/25 blur-3xl" />
+      <motion.span
+        aria-hidden
+        className="relative block size-full"
+        animate={{ rotate: [0, -3, 3, -2, 2, 0] }}
+        transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 2.2 }}
+      >
+        {/* bow */}
+        <span className="absolute top-2 left-1/2 h-12 w-14 -translate-x-full rotate-12 rounded-[50%_50%_10%_50%] border-8 border-cream" />
+        <span className="absolute top-2 left-1/2 h-12 w-14 -rotate-12 rounded-[50%_50%_50%_10%] border-8 border-cream" />
+        {/* lid */}
+        <span className="absolute inset-x-0 top-12 z-10 h-11 rounded-md bg-linear-to-b from-blush to-[#c9789f] shadow-lg transition-transform duration-500 group-hover:-translate-y-2" />
+        {/* body */}
+        <span className="absolute inset-x-3 top-[5.5rem] bottom-0 rounded-b-md bg-linear-to-b from-rose to-plum" />
+        {/* ribbon */}
+        <span className="absolute top-12 bottom-0 left-1/2 z-20 w-6 -translate-x-1/2 bg-cream/90" />
+      </motion.span>
+    </button>
+  );
+}
+
+export function FinalSurprise() {
+  const [opened, setOpened] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const { finale, name } = birthday;
+
+  function unwrap() {
+    setOpened(true);
+    document.getElementById("surprise")?.scrollIntoView();
+  }
+
+  return (
+    <section
+      id="surprise"
+      aria-label="The final surprise"
+      tabIndex={-1}
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-28 text-center outline-none"
+      style={{ background: "radial-gradient(90% 60% at 50% 100%, #4b284f, transparent 70%), #160f25" }}
+    >
+      <Starfield count={60} motes={8} />
+      <AnimatePresence mode="wait" initial={false}>
+        {!opened ? (
+          <motion.div key="gift" exit={{ opacity: 0, scale: 1.4, filter: "blur(12px)" }} transition={{ duration: 0.7 }} className="relative">
+            <Reveal>
+              <p className="font-script text-xl text-blush italic">The last chapter</p>
+              <h2 className="mt-4 mb-16 font-display text-4xl text-balance sm:text-6xl">{finale.giftPrompt}</h2>
+              <GiftBox onOpen={unwrap} />
+              <p className="mt-10 text-xs tracking-[0.3em] text-cream/70 uppercase">Tap to unwrap</p>
+            </Reveal>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="reveal"
+            tabIndex={-1}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease }}
+            onAnimationComplete={(definition) => {
+              // Child animations don't bubble here, so this runs once, on arrival.
+              if (typeof definition === "object") document.getElementById("surprise")?.focus({ preventScroll: true });
+            }}
+            className="relative w-full max-w-2xl outline-none"
+          >
+            <Cake />
+            <h2 className="mt-12 font-display text-3xl sm:text-5xl">
+              Happy Birthday,
+              <motion.span
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.6, delay: 1, ease }}
+                className="glow-text block py-3 font-script text-8xl italic sm:text-9xl"
+              >
+                {name}
+              </motion.span>
+            </h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.6, delay: 2 }}
+              className="mx-auto mt-6 max-w-lg font-script text-2xl leading-relaxed text-pretty italic sm:text-3xl"
+            >
+              {finale.message}
+            </motion.p>
+            <div className="mt-10">
+              <VoiceNote />
+            </div>
+            <button
+              type="button"
+              onClick={() => setEnded(true)}
+              className="mt-12 min-h-12 rounded-full border border-blush/50 px-7 text-sm transition-colors duration-500 hover:bg-cream hover:text-ink"
+            >
+              End our story, for now
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Outside the animated wrapper: a transformed parent would trap position:fixed. */}
+      {opened && <Confetti />}
+
+      {/* Cinematic fade-out */}
+      <Dialog open={ended} onOpenChange={setEnded}>
+        <DialogContent
+          showCloseButton={false}
+          className="flex h-svh w-screen max-w-none flex-col items-center justify-center rounded-none bg-[#07040c] p-6 text-center ring-0 duration-[1800ms] data-open:zoom-in-100 data-closed:zoom-out-100 sm:max-w-none"
+        >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 2.5, delay: 1.5 }}>
+            <DialogTitle className="font-script text-4xl leading-snug italic sm:text-6xl">{finale.farewell}</DialogTitle>
+            <p className="mt-8 text-xs tracking-[0.35em] text-blush uppercase">
+              For {name} · {birthday.from}
+            </p>
+          </motion.div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.5 }}>
+            <DialogClose className="mt-16 min-h-12 rounded-full px-6 text-sm text-cream/70 underline underline-offset-8 hover:text-cream">
+              Stay a little longer
+            </DialogClose>
+          </motion.div>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
