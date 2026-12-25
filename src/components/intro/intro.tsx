@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
+import { Heart, Music } from "lucide-react";
 import { birthday } from "@/config/birthday";
+import { useAudio } from "../music-player/audio-context";
 import { ease } from "../shared/reveal";
 import { Starfield } from "../shared/starfield";
 
@@ -14,12 +15,13 @@ const rise = (delay: number) => ({
 
 export function Intro({ onEnter }: { onEnter: () => void }) {
   const { name, intro } = birthday;
+  const { available, playing, toggle } = useAudio();
   return (
     <motion.main
       exit={{ opacity: 0, scale: 1.06, filter: "blur(10px)" }}
       transition={{ duration: 1.1, ease }}
       className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-16 text-center"
-      style={{ background: "radial-gradient(100% 70% at 50% 110%, #4b284f 0%, transparent 70%), #160f25" }}
+      style={{ background: "radial-gradient(100% 70% at 50% 110%, var(--color-plum) 0%, transparent 70%), var(--color-midnight)" }}
     >
       <Starfield count={90} motes={14} />
 
@@ -40,11 +42,23 @@ export function Intro({ onEnter }: { onEnter: () => void }) {
           <button
             type="button"
             onClick={onEnter}
-            className="group inline-flex min-h-14 items-center gap-3 rounded-full border border-blush/60 bg-plum/50 px-7 text-sm tracking-wide shadow-[0_0_40px_-8px_rgb(231_161_196/0.6)] transition-all duration-500 hover:bg-cream hover:text-ink"
+            className="group inline-flex min-h-14 items-center gap-3 rounded-full border border-blush/60 bg-plum/50 px-7 text-sm tracking-wide shadow-[0_0_40px_-8px_rgb(231_161_196/0.6)] transition-all duration-500 hover:bg-cream hover:text-midnight"
           >
             {intro.button}
             <Heart aria-hidden className="size-4 fill-rose text-rose transition-transform duration-500 group-hover:scale-125" />
           </button>
+          {available && (
+            <button
+              type="button"
+              onClick={() => {
+                if (!playing) toggle();
+                onEnter();
+              }}
+              className="mx-auto mt-5 flex min-h-11 items-center gap-2 px-4 text-sm text-blush underline underline-offset-8"
+            >
+              <Music aria-hidden className="size-4" /> Enter with our song
+            </button>
+          )}
         </motion.div>
       </div>
     </motion.main>

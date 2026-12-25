@@ -16,9 +16,9 @@ export function Chapter({ id, number, title, lede, className, children }: Chapte
       id={id}
       aria-labelledby={`${id}-title`}
       tabIndex={-1}
-      className={cn("relative px-6 py-28 outline-none sm:px-10 sm:py-40", className)}
+      className={cn("relative px-6 py-24 outline-none sm:px-10 sm:py-32", className)}
     >
-      <Reveal className="mx-auto mb-16 max-w-3xl text-center sm:mb-24">
+      <Reveal className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
         <p className="mb-5 font-script text-xl text-blush italic">{number}</p>
         <h2 id={`${id}-title`} className="font-display text-4xl leading-[1.1] text-balance sm:text-6xl">
           {title}

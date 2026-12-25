@@ -2,14 +2,13 @@
 
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { useEffect, useState } from "react";
+import { Coupons } from "./coupons/coupons";
+import { StarHeart } from "./stars/star-heart";
+import { ThemeToggle } from "./shared/theme-toggle";
 import { BirthdayHero } from "./birthday-hero/birthday-hero";
 import { FinalSurprise } from "./final-surprise/final-surprise";
-import { FutureDreams } from "./future-dreams/future-dreams";
 import { Intro } from "./intro/intro";
-import { OpenWhen } from "./letters/open-when";
 import { LoveLetter } from "./love-letter/love-letter";
-import { LoveReasons } from "./love-reasons/love-reasons";
-import { Memories } from "./memories/memories";
 import { MusicPlayer } from "./music-player/music-player";
 import { AudioProvider } from "./music-player/audio-context";
 import { AssetsProvider } from "./shared/assets";
@@ -30,6 +29,7 @@ export function Experience({ availableAssets }: { availableAssets: string[] }) {
     <MotionConfig reducedMotion="user">
       <AssetsProvider assets={availableAssets}>
         <AudioProvider>
+          <ThemeToggle />
           <AnimatePresence mode="wait" initial={false}>
             {!entered ? (
               <Intro key="intro" onEnter={() => setEntered(true)} />
@@ -39,10 +39,8 @@ export function Experience({ availableAssets }: { availableAssets: string[] }) {
                 <main>
                   <BirthdayHero />
                   <Timeline />
-                  <LoveReasons />
-                  <Memories />
-                  <OpenWhen />
-                  <FutureDreams />
+                  <StarHeart />
+                  <Coupons />
                   <LoveLetter />
                   <FinalSurprise />
                 </main>

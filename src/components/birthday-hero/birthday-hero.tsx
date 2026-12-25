@@ -26,7 +26,7 @@ export function BirthdayHero() {
       className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 text-center outline-none"
       style={{
         background:
-          "radial-gradient(60% 45% at 50% 45%, rgb(167 92 131 / 0.45), transparent 70%), linear-gradient(#160f25 0%, #2b1840 55%, #160f25 100%)",
+          "radial-gradient(60% 45% at 50% 45%, var(--color-plum), transparent 75%), var(--color-midnight)",
       }}
     >
       <Starfield count={50} motes={12} />
@@ -41,7 +41,7 @@ export function BirthdayHero() {
             animate={{ rotate: i ? -360 : 360 }}
             transition={{ duration: 70 + i * 40, repeat: Infinity, ease: "linear" }}
           >
-            <span className="absolute -top-1 left-1/2 size-2 rounded-full bg-cream shadow-[0_0_16px_5px_rgb(231_161_196/0.6)]" />
+            <span className="absolute -top-1 left-1/2 size-2 rounded-full bg-spark shadow-[0_0_16px_5px_rgb(231_161_196/0.6)]" />
           </motion.div>
         ))}
       </div>

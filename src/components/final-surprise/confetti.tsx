@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const colors = ["#e7a1c4", "#f9e8ef", "#a75c83", "#e9c78b", "#c9a7e0"];
+const colors = ["#e7a1c4", "#f4607f", "#a75c83", "#e9c78b", "#c9a7e0"];
 
 /** One burst of canvas confetti; the animation loop stops itself when it has fallen. */
 export function Confetti() {

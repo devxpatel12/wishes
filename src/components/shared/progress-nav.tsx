@@ -8,10 +8,8 @@ import { cn } from "@/lib/utils";
 const chapters = [
   { id: "welcome", label: "Happy Birthday" },
   { id: "story", label: "Our Story" },
-  { id: "reasons", label: "Reasons" },
-  { id: "memories", label: "Memories" },
-  { id: "open-when", label: "Open When" },
-  { id: "future", label: "Our Future" },
+  { id: "stars", label: "Things I Noticed" },
+  { id: "coupons", label: "Love Coupons" },
   { id: "letter", label: "My Letter" },
   { id: "surprise", label: "Surprise" },
 ];
@@ -84,7 +82,7 @@ export function ProgressNav() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="mb-2 w-52 rounded-2xl border border-cream/10 bg-midnight/95 p-2 shadow-2xl"
+              className="mb-2 max-h-[70svh] w-52 overflow-y-auto rounded-2xl border border-cream/10 bg-midnight/95 p-2 shadow-2xl"
             >
               {chapters.map(({ id, label }) => (
                 <li key={id}>

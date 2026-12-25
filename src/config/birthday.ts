@@ -40,6 +40,37 @@ export const birthday = {
   /** How you sign your letters */
   from: "Yours, always",
 
+  /** The day you became "us" (YYYY-MM-DD). Set to "" to hide the counter. */
+  since: "2023-02-14",
+
+  /* ── Heart of stars: small things you noticed ────────── */
+  stars: [
+    "The way you hum when you think nobody is listening.",
+    "How you save the last bite for someone else.",
+    "Your sleepy voice in the morning.",
+    "How you remember everyone's little details.",
+    "The face you make when food is really good.",
+    "How you reach for my hand without looking.",
+    "Your excitement over tiny, silly things.",
+    "How gentle you are with people who are hurting.",
+    "The way you say my name.",
+    "That you stayed, even on my difficult days.",
+  ],
+  starsComplete: "Every one of these is a reason my heart looks like you.",
+
+  /* ── Quick replies she can send back at the very end ─── */
+  replies: ["Come hug me right now", "I'm crying happy tears", "You owe me a kiss", "I love you too"],
+
+  /* ── Love coupons: only promise what you'll really do ─── */
+  coupons: [
+    { title: "One very long hug", note: "No time limit. No letting go first." },
+    { title: "Movie night, your pick", note: "I will not complain. Not even once." },
+    { title: "Breakfast in bed", note: "Made by me, with love and possibly toast crumbs." },
+    { title: "A day with no phones", note: "Just us, the whole day." },
+    { title: "You win the argument", note: "Use wisely. Valid once." },
+    { title: "A surprise date", note: "You only have to show up looking like you." },
+  ],
+
   /* ── Opening screen ──────────────────────────────────── */
   intro: {
     eyebrow: "A little universe made just for you",

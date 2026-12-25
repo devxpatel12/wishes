@@ -16,7 +16,7 @@ const lists: { heading: string; icon: LucideIcon; items: string[] }[] = [
 
 export function FutureDreams() {
   return (
-    <Chapter id="future" number="Chapter five" title="Our future, together" lede={future.intro}>
+    <Chapter id="future" number="Chapter seven" title="Our future, together" lede={future.intro}>
       <h3 className="sr-only">Places we want to visit</h3>
       <ul className="mx-auto grid max-w-5xl gap-14 md:grid-cols-3 md:gap-8">
         {future.places.map((place, i) => (

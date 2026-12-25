@@ -24,10 +24,10 @@ export function OpenWhen() {
   return (
     <Chapter
       id="open-when"
-      number="Chapter four"
+      number="Chapter five"
       title="Open when…"
       lede="Letters for the days I can't be right beside you. Come back to them any time."
-      className="bg-linear-to-b from-midnight via-[#25173a] to-midnight"
+      className="bg-linear-to-b from-midnight via-plum/30 to-midnight"
     >
       <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-10 gap-y-14">
         {birthday.openWhen.map((l, i) => (
@@ -57,7 +57,7 @@ export function OpenWhen() {
             style={{ transformPerspective: 900, transformOrigin: "bottom" }}
             className="paper relative rounded-lg px-7 py-12 sm:px-10"
           >
-            <DialogClose aria-label="Close letter" className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-full hover:bg-plum/10">
+            <DialogClose aria-label="Close letter" className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-full hover:bg-ink/10">
               <X className="size-4" aria-hidden />
             </DialogClose>
             <DialogTitle className="font-display text-2xl leading-snug">Open when {letter.label}</DialogTitle>

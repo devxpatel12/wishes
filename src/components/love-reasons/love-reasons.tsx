@@ -22,10 +22,10 @@ export function LoveReasons() {
   return (
     <Chapter
       id="reasons"
-      number="Chapter two"
+      number="Chapter three"
       title={<>Reasons I love&nbsp;you</>}
       lede="Turn each card over. There are far more than these."
-      className="bg-linear-to-b from-midnight via-[#2a1838] to-midnight"
+      className="bg-linear-to-b from-midnight via-plum/30 to-midnight"
     >
       <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-4 min-[440px]:grid-cols-2 lg:grid-cols-4">
         {birthday.reasons.map((reason, i) => {

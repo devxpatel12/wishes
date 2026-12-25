@@ -6,6 +6,7 @@ import { birthday } from "@/config/birthday";
 import { Chapter } from "../shared/chapter";
 import { Envelope } from "../shared/envelope";
 import { ease } from "../shared/reveal";
+import { HoldToOpen } from "./hold-to-open";
 
 type Stage = "sealed" | "opening" | "reading";
 
@@ -28,19 +29,22 @@ export function LoveLetter() {
   return (
     <Chapter
       id="letter"
-      number="Chapter six"
+      number="Chapter four"
       title="A letter from my heart"
-      className="bg-[radial-gradient(70%_50%_at_50%_55%,rgb(75_40_79/0.8),transparent)]"
+      className="bg-[radial-gradient(70%_50%_at_50%_55%,var(--color-plum),transparent)]"
     >
       <AnimatePresence mode="wait" initial={false}>
         {stage !== "reading" ? (
           <motion.div key="envelope" exit={{ opacity: 0, y: 40 }} transition={{ duration: 0.6 }} className="mx-auto max-w-md pt-20 text-center">
-            <button type="button" onClick={() => setStage("opening")} aria-label="Open my letter" className="block w-full rounded-md">
-              <Envelope open={stage === "opening"} letter className="shadow-[0_30px_80px_-20px_rgb(231_161_196/0.45)]" />
-            </button>
-            <p className="mt-8 font-script text-2xl text-blush italic">
-              {stage === "sealed" ? "Tap to open" : "Just a moment…"}
-            </p>
+            <Envelope open={stage === "opening"} letter className="shadow-[0_30px_80px_-20px_rgb(231_161_196/0.45)]" />
+            {stage === "sealed" ? (
+              <>
+                <HoldToOpen onComplete={() => setStage("opening")} />
+                <p className="mt-4 font-script text-2xl text-blush italic">Hold my heart to open it</p>
+              </>
+            ) : (
+              <p className="mt-10 font-script text-2xl text-blush italic">Just a moment…</p>
+            )}
           </motion.div>
         ) : (
           <motion.article
@@ -74,7 +78,7 @@ export function LoveLetter() {
             <button
               type="button"
               onClick={() => setStage("sealed")}
-              className="mt-10 text-xs tracking-[0.25em] text-plum uppercase underline underline-offset-8"
+              className="mt-10 text-xs tracking-[0.25em] text-ink/70 uppercase underline underline-offset-8"
             >
               Fold it back up
             </button>

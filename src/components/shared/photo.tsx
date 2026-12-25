@@ -46,11 +46,11 @@ export function Photo({ src, alt, sizes, className, fit = "cover" }: PhotoProps)
       {Array.from({ length: 14 }, (_, i) => (
         <span
           key={i}
-          className="absolute size-0.5 rounded-full bg-cream/70"
+          className="absolute size-0.5 rounded-full bg-white/70"
           style={{ left: `${seeded(seed + i * 3) * 100}%`, top: `${seeded(seed + i * 7) * 100}%` }}
         />
       ))}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-3 text-center text-cream">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-3 text-center text-[#f9e8ef]">
         <Sparkle aria-hidden className="size-5 opacity-80" strokeWidth={1} />
         <span className="font-script text-lg italic">a photo of us</span>
         {isDev && src && <code className="text-[10px] break-all opacity-70">public{src}</code>}
