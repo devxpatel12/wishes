@@ -33,48 +33,54 @@ export type Dream = { title: string; note: string; image?: string };
 
 export const birthday = {
   /* ── Her ─────────────────────────────────────────────── */
-  name: "Amara",
-  nickname: "my love",
+  name: "Pooja",
+  nickname: "someone special",
   /** YYYY-MM-DD */
-  date: "2027-01-01",
+  date: "2026-12-26",
   /** How you sign your letters */
-  from: "Yours, always",
+  from: "Thinking of you",
 
   /** The day you became "us" (YYYY-MM-DD). Set to "" to hide the counter. */
-  since: "2023-02-14",
+  since: "", // e.g. the day you first chatted, "2026-11-05"
 
   /* ── Heart of stars: small things you noticed ────────── */
   stars: [
-    "The way you hum when you think nobody is listening.",
-    "How you save the last bite for someone else.",
-    "Your sleepy voice in the morning.",
-    "How you remember everyone's little details.",
-    "The face you make when food is really good.",
-    "How you reach for my hand without looking.",
-    "Your excitement over tiny, silly things.",
-    "How gentle you are with people who are hurting.",
-    "The way you say my name.",
-    "That you stayed, even on my difficult days.",
+    "Our first hello, even if we didn't say much after it.",
+    "How talking slowly started to feel easy.",
+    "Seeing you appear on my screen.",
+    "Late-night video calls.",
+    "Daytime chats whenever we're both free.",
+    "Eating lunch with you, one screen away.",
+    "Your virtual hugs.",
+    "Those little virtual kisses.",
+    "The connection I've been feeling lately.",
+    "The thought of meeting you for the first time.",
   ],
-  starsComplete: "Every one of these is a reason my heart looks like you.",
+  starsComplete: "Small moments, and every one of them has felt special to me.",
 
   /* ── Quick replies she can send back at the very end ─── */
-  replies: ["Come hug me right now", "I'm crying happy tears", "You owe me a kiss", "I love you too"],
+  replies: ["That made me smile", "Sending you a virtual hug", "Video call tonight?", "I'd like to meet you too"],
 
   /* ── Love coupons: only promise what you'll really do ─── */
   coupons: [
-    { title: "One very long hug", note: "No time limit. No letting go first." },
-    { title: "Movie night, your pick", note: "I will not complain. Not even once." },
-    { title: "Breakfast in bed", note: "Made by me, with love and possibly toast crumbs." },
-    { title: "A day with no phones", note: "Just us, the whole day." },
-    { title: "You win the argument", note: "Use wisely. Valid once." },
-    { title: "A surprise date", note: "You only have to show up looking like you." },
+    { title: "A late-night video call", note: "Stories, silly things, or just company." },
+    { title: "A lunch date on screen", note: "You bring your plate, I'll bring mine." },
+    { title: "One big virtual hug", note: "Delivered as soon as you ask." },
+    { title: "Movie night on call", note: "You pick. We press play together." },
+    { title: "A song, chosen for you", note: "With the reason it made me think of you." },
+    { title: "Coffee when we first meet", note: "Whenever you feel ready. My treat." },
   ],
+
+  /**
+   * YOUR WhatsApp number, with country code.
+   * Her replies, wish and coupons open in a chat with you. If left "", she picks the chat herself.
+   */
+  whatsapp: "917457929358",
 
   /* ── Opening screen ──────────────────────────────────── */
   intro: {
     eyebrow: "A little universe made just for you",
-    headline: "To the most beautiful part of my universe.",
+    headline: "To someone who has made my days a little brighter.",
     supporting: "Today, I created something special. Just for you.",
     button: "Enter Your Little Universe",
   },
@@ -83,50 +89,45 @@ export const birthday = {
   welcome: {
     greeting: "Happy Birthday,",
     message:
-      "If I could give you one thing in life, I would give you the ability to see yourself through my eyes.",
+      "I haven't known you for long, but I'm so glad I get to wish you today.",
   },
 
   /* ── Our story ───────────────────────────────────────── */
   timeline: [
     {
-      date: "The beginning",
-      title: "The day we met",
-      description:
-        "I didn't know it yet, but that was the day everything quietly rearranged itself around you.",
+      date: "Early November",
+      title: "A hello, online",
+      description: "We found each other online. I didn't know then how much I'd come to look forward to you.",
       image: "/images/timeline/day-we-met.jpg",
-      imageAlt: "The day we met",
+      imageAlt: "When we met online",
     },
     {
-      date: "Not long after",
-      title: "Our first conversation",
-      description:
-        "We talked about nothing in particular, and I remember not wanting it to end.",
+      date: "At first",
+      title: "A quiet beginning",
+      description: "We didn't talk much in those first days. Some good things take a little time.",
       image: "/images/timeline/first-conversation.jpg",
-      imageAlt: "Around the time of our first conversation",
+      imageAlt: "Our early chats",
     },
     {
-      date: "One evening",
-      title: "Our first special memory",
-      description:
-        "There was a moment when you looked over at me, and I thought: I want to keep this one.",
+      date: "Lately",
+      title: "Late-night calls",
+      description: "Video calls while the night gets late, and talks in the day whenever we're both free.",
       image: "/images/timeline/first-memory.jpg",
-      imageAlt: "Our first special memory",
+      imageAlt: "A late-night video call",
     },
     {
-      date: "You know the one",
-      title: "Our funniest moment",
-      description:
-        "We laughed until neither of us could breathe. I still can't tell that story with a straight face.",
+      date: "Lunch time",
+      title: "Lunch, together-ish",
+      description: "Two plates, two screens, one video call. An ordinary meal that feels special with you there.",
       image: "/images/timeline/funniest.jpg",
-      imageAlt: "Our funniest moment",
+      imageAlt: "Lunch on video",
     },
     {
-      date: "My favourite",
-      title: "Our favourite day together",
-      description:
-        "No grand plans. Just you, the whole day, and the feeling that I was exactly where I belonged.",
+      date: "Little moments",
+      title: "Virtual hugs and kisses",
+      description: "They travel through a screen, but to me they feel sincere.",
       image: "/images/timeline/favourite-day.jpg",
-      imageAlt: "Our favourite day together",
+      imageAlt: "A virtual hug",
     },
   ] satisfies Milestone[] as Milestone[],
 
@@ -208,31 +209,31 @@ export const birthday = {
 
   /* ── The letter ──────────────────────────────────────── */
   letter: {
-    salutation: "My dearest Amara,",
+    salutation: "Dear Pooja,",
     paragraphs: [
-      "I've tried to write this a few times, because nothing sounds as big as what I actually feel.",
-      "Before you, I didn't know that someone could make the world feel softer. You did that without even trying: in how you listen, how you laugh, how you stay.",
-      "Thank you for every patient moment, every silly one, and every time you made me want to be a little better than I was the day before.",
-      "I don't know everything the future holds. I only know that I want you in every part of it.",
-      "Happy birthday. I love you more than this page can carry.",
+      "Happy birthday. We met online only last month, and at first we didn't say very much. I'm really glad we kept talking.",
+      "Lately I've felt a genuine connection with you. The late-night video calls, the chats when we're both free, the lunches with you on my screen: these small moments feel sincere and special to me.",
+      "If I'm honest, I'm starting to fall for you. We're still getting to know each other, so there's no rush and nothing you need to say back.",
+      "I'm looking forward to the day we meet in person for the first time, whenever it feels right for both of us.",
+      "Today I just hope you feel celebrated, because you're worth celebrating.",
     ],
-    signature: "With all my heart",
+    signature: "With warmth",
   },
 
   /* ── The final surprise ──────────────────────────────── */
   finale: {
     giftPrompt: "There's one more thing.",
     message:
-      "No matter how many birthdays come and go, I hope I get to celebrate countless more with you. Happy Birthday, my favorite person.",
-    farewell: "And that's only the beginning.",
+      "I hope this year is kind to you and gives you many reasons to smile. I'm happy to know you, and I'm looking forward to the day I can wish you in person. Happy Birthday, Pooja.",
+    farewell: "Until we meet.",
     /** Number of candles on the cake (1–9 looks best) */
     candles: 5,
   },
 
   /* ── Sound ───────────────────────────────────────────── */
   audio: {
-    music: "/music/our-song.mp3",
-    musicTitle: "Our song",
+    music: "/audio/happybirthday.mp3",
+    musicTitle: "Birthday song",
     /** Set to "" if you don't want a voice note */
     voiceNote: "/audio/voice-note.mp3",
   },

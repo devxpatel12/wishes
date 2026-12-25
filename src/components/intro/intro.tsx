@@ -56,7 +56,7 @@ export function Intro({ onEnter }: { onEnter: () => void }) {
               }}
               className="mx-auto mt-5 flex min-h-11 items-center gap-2 px-4 text-sm text-blush underline underline-offset-8"
             >
-              <Music aria-hidden className="size-4" /> Enter with our song
+              <Music aria-hidden className="size-4" /> Enter with a birthday song
             </button>
           )}
         </motion.div>

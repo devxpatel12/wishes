@@ -13,7 +13,7 @@ export function Coupons() {
   const [redeemed, setRedeemed] = useStored<string[]>("coupons", none);
 
   return (
-    <Chapter id="coupons" number="Chapter three" title="Love coupons" lede="Real ones. Redeem them whenever you like, and I'll keep my word.">
+    <Chapter id="coupons" number="Chapter three" title="Little coupons" lede="Redeem one whenever you feel like it.">
       <ul className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
         {birthday.coupons.map((coupon, i) => {
           const used = redeemed.includes(coupon.title);

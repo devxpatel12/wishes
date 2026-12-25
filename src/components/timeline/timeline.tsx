@@ -24,7 +24,7 @@ export function Timeline() {
         ))}
       </ul>
       <p aria-live="polite" className="mt-10 text-center font-script text-xl text-blush italic">
-        {found === total ? "You found all of us." : `${found} of ${total} moments found`}
+        {found === total ? "You found every moment." : `${found} of ${total} moments found`}
       </p>
     </Chapter>
   );

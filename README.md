@@ -24,7 +24,7 @@ Welcome, Our Story (scratch cards), Things I Noticed, Love Coupons, My Letter, S
 
 Not on the page, but still in the code if you want them back: `LoveReasons`, `Memories`, `OpenWhen` and
 `FutureDreams` (import and place them in `src/components/experience.tsx`, and add them to the chapter
-list in `shared/progress-nav.tsx`). The microphone for blowing out candles needs `https` or `localhost`.
+list in `shared/progress-nav.tsx`).
 
 ## Themes and keepsakes
 

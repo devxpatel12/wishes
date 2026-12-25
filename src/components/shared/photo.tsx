@@ -52,7 +52,7 @@ export function Photo({ src, alt, sizes, className, fit = "cover" }: PhotoProps)
       ))}
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-3 text-center text-[#f9e8ef]">
         <Sparkle aria-hidden className="size-5 opacity-80" strokeWidth={1} />
-        <span className="font-script text-lg italic">a photo of us</span>
+        <span className="font-script text-lg italic">our little moment</span>
         {isDev && src && <code className="text-[10px] break-all opacity-70">public{src}</code>}
       </div>
     </div>

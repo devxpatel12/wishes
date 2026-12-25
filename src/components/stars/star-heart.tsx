@@ -28,7 +28,7 @@ export function StarHeart() {
   }
 
   return (
-    <Chapter id="stars" number="Chapter two" title="Things I noticed" lede="You thought I wasn't paying attention. Tap every star.">
+    <Chapter id="stars" number="Chapter two" title="Little things" lede="The moments I keep thinking about. Tap every star.">
       <div className="relative mx-auto aspect-square w-full max-w-md">
         <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 size-full overflow-visible text-blush">
           {points.map((p, i) => {

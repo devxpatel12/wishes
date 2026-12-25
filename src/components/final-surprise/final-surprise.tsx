@@ -6,7 +6,6 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui
 import { birthday } from "@/config/birthday";
 import { ease, Reveal } from "../shared/reveal";
 import { Starfield } from "../shared/starfield";
-import { BlowControls } from "./blow-controls";
 import { Cake } from "./cake";
 import { ReplyBox } from "./reply-box";
 import { Confetti } from "./confetti";
@@ -93,7 +92,16 @@ export function FinalSurprise() {
               </motion.span>
             </h2>
             {!blown ? (
-              <BlowControls onBlow={() => setBlown(true)} />
+              <div className="mt-8">
+                <p className="font-script text-2xl italic">Close your eyes and make a wish.</p>
+                <button
+                  type="button"
+                  onClick={() => setBlown(true)}
+                  className="mt-5 min-h-12 rounded-full bg-blush px-8 text-sm text-midnight shadow-lg"
+                >
+                  Blow out the candles
+                </button>
+              </div>
             ) : (
               <>
                 <WishBox />
@@ -114,7 +122,7 @@ export function FinalSurprise() {
               onClick={() => setEnded(true)}
               className="mx-auto mt-12 block min-h-12 rounded-full border border-blush/50 px-7 text-sm transition-colors duration-500 hover:bg-cream hover:text-midnight"
             >
-              End our story, for now
+              Close for now
             </button>
               </>
             )}

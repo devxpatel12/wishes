@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 const chapters = [
   { id: "welcome", label: "Happy Birthday" },
   { id: "story", label: "Our Story" },
-  { id: "stars", label: "Things I Noticed" },
-  { id: "coupons", label: "Love Coupons" },
+  { id: "stars", label: "Little Things" },
+  { id: "coupons", label: "Coupons" },
   { id: "letter", label: "My Letter" },
   { id: "surprise", label: "Surprise" },
 ];
